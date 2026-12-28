@@ -1,0 +1,150 @@
+name: Build Unsigned IPA (Tresor)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: "Xcode scheme to build"
+        required: false
+        default: "Tangem"
+        type: choice
+        options:
+          - "Tangem"
+          - "Tangem Internal"
+      configuration:
+        description: "Build configuration"
+        required: false
+        default: "Release(production)"
+        type: choice
+        options:
+          - "Release(production)"
+          - "Release(internal)"
+          - "Debug(production)"
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+
+jobs:
+  build-unsigned-ipa:
+    name: Build Tresor Unsigned IPA
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    env:
+      SCHEME: ${{ inputs.scheme || 'Tangem' }}
+      CONFIGURATION: ${{ inputs.configuration || 'Release(production)' }}
+      DERIVED_DATA: ${{ runner.temp }}/DerivedData
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode version
+        run: |
+          set -euo pipefail
+          echo "Installed Xcode versions:"
+          ls -d /Applications/Xcode*.app || true
+
+          DESIRED_VERSION="$(tr -d '[:space:]' < .xcode-version || true)"
+          SELECTED_XCODE=""
+
+          if [ -n "$DESIRED_VERSION" ] && [ -d "/Applications/Xcode_${DESIRED_VERSION}.app" ]; then
+            SELECTED_XCODE="/Applications/Xcode_${DESIRED_VERSION}.app"
+          elif ls -d /Applications/Xcode_27*.app >/dev/null 2>&1; then
+            SELECTED_XCODE="$(ls -d /Applications/Xcode_27*.app | sort -V | tail -n 1)"
+          elif [ -d "/Applications/Xcode.app" ]; then
+            SELECTED_XCODE="/Applications/Xcode.app"
+          fi
+
+          if [ -n "$SELECTED_XCODE" ]; then
+            echo "Selecting Xcode: $SELECTED_XCODE"
+            sudo xcode-select -s "$SELECTED_XCODE/Contents/Developer"
+          fi
+
+          xcodebuild -version
+          swift --version
+
+      - name: Unpack vendored SwiftPM dependencies
+        run: |
+          set -euo pipefail
+          echo "Joining SPM_dependencies parts..."
+          cat SPM_dependencies.part* > SPM_dependencies.tar.gz
+          echo "Extracting SPM_dependencies.tar.gz..."
+          tar -xzf SPM_dependencies.tar.gz
+          rm -f SPM_dependencies.tar.gz
+          test -d vendor/ios_dependencies/checkouts
+          echo "Vendored dependencies ready."
+
+      - name: Build unsigned iOS app
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          xcodebuild build \
+            -project TangemApp.xcodeproj \
+            -scheme "${SCHEME}" \
+            -configuration "${CONFIGURATION}" \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath "${DERIVED_DATA}" \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee build/xcodebuild.log
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          PRODUCTS_DIR="${DERIVED_DATA}/Build/Products/${CONFIGURATION}-iphoneos"
+          echo "Looking for .app bundle in ${PRODUCTS_DIR}..."
+          ls -la "${PRODUCTS_DIR}"
+
+          APP_PATH="$(find "${PRODUCTS_DIR}" -maxdepth 1 -name "*.app" -type d | head -n 1)"
+          if [ -z "${APP_PATH}" ] || [ ! -d "${APP_PATH}" ]; then
+            echo "Error: Could not find built .app bundle in ${PRODUCTS_DIR}"
+            exit 1
+          fi
+
+          echo "Found app bundle: ${APP_PATH}"
+          DISPLAY_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "${APP_PATH}/Info.plist" 2>/dev/null || true)"
+          BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "${APP_PATH}/Info.plist" 2>/dev/null || true)"
+          echo "CFBundleDisplayName: ${DISPLAY_NAME}"
+          echo "CFBundleIdentifier:  ${BUNDLE_ID}"
+
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload
+          cp -R "${APP_PATH}" build/ipa/Payload/
+
+          # Ensure bundle is strictly unsigned
+          find build/ipa/Payload -name "_CodeSignature" -type d -exec rm -rf {} +
+
+          IPA_NAME="Tresor-unsigned.ipa"
+          (cd build/ipa && zip -qr "../${IPA_NAME}" Payload)
+          ls -lh "build/${IPA_NAME}"
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tresor-unsigned-ipa
+          path: build/Tresor-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7

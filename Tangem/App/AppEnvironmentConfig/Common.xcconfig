@@ -13,12 +13,15 @@
 APP_ID_PREFIX = 4897UJ6D8C
 
 // `BUNDLE_IDENTIFIER` common prefix, shared by all child configurations
-APP_BUNDLE_IDENTIFIER_COMMON = com.tangem.Tangem
+APP_BUNDLE_IDENTIFIER_COMMON = com.tresor.Tresor
 
 // Will use in TangemApp as BUNDLE_IDENTIFIER
 APP_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER_COMMON)$(ENVIRONMENT_NAME)
 
-// `CFBundleName` common prefix, shared by all child configurations
+// User-facing app display name (`CFBundleDisplayName` / `CFBundleName`)
+APP_DISPLAY_NAME = Tresor
+
+// `PRODUCT_NAME` common prefix (kept as Tangem for Xcode project/scheme/test host compatibility)
 PRODUCT_NAME_COMMON = Tangem
 
 // Overriding (do NOT change key name)

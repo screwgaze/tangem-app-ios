@@ -14,7 +14,7 @@ struct WelcomeImportWalletFactory {
     struct Callbacks {
         let onRecoveryPhrase: () -> Void
         let onICloudBackup: ([MobileWalletBackup]) -> Void
-        let onBack: () -> Void
+        let onBack: (() -> Void)?
         let onClose: () -> Void
     }
 

@@ -97,14 +97,6 @@ struct DetailsView: View {
 
     private var socialNetworks: some View {
         VStack(alignment: .center, spacing: 16) {
-            ForEach(SocialNetwork.list, id: \.hashValue) { networks in
-                HStack(spacing: 16) {
-                    ForEach(networks) { network in
-                        socialNetworkView(network: network)
-                    }
-                }
-            }
-
             if let applicationInfoFooter = viewModel.applicationInfoFooter {
                 Text(applicationInfoFooter)
                     .style(Fonts.Regular.footnote, color: DesignSystem.Color.textSecondary)

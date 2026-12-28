@@ -12,11 +12,11 @@ import TangemLocalization
 import struct TangemUIUtils.AlertBinder
 
 struct MobileWalletFeatureProvider {
-    private let targetMajor = 18
-    private let targetMinor = 0
+    private let targetMajor = 16
+    private let targetMinor = 4
 
     var isAvailable: Bool {
-        ProcessInfo.processInfo.isOperatingSystemAtLeast(targetVersion)
+        true
     }
 
     private var targetVersion: OperatingSystemVersion {

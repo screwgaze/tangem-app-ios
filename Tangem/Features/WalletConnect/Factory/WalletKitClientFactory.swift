@@ -74,12 +74,10 @@ enum WalletKitClientFactory {
 
 private extension AppMetadata {
     static let tangem = AppMetadata(
-        name: "Tangem iOS",
-        description: "Tangem is a card-shaped self-custodial cold hardware wallet",
-        url: "https://tangem.com",
-        icons: [
-            "https://user-images.githubusercontent.com/24321494/124071202-72a00900-da58-11eb-935a-dcdab21de52b.png",
-        ],
+        name: "Tresor",
+        description: "Tresor is a self-custodial crypto wallet",
+        url: "https://tresor.app",
+        icons: [],
         redirect: .tangem
     )
 }

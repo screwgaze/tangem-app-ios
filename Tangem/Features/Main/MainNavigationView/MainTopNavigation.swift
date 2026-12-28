@@ -105,7 +105,7 @@ private struct MainTopNavigationModifier<Balance: View>: ViewModifier {
 
     private var systemBarLeading: TopNavigation.LeadingPolicy {
         guard let allServicesNavigationAction else {
-            return .image(Assets.tangemIcon, height: Metrics.logoSide)
+            return .brandTitle("Tresor")
         }
 
         return .custom(allServicesNavigationAction)
@@ -121,7 +121,10 @@ private struct MainTopNavigationModifier<Balance: View>: ViewModifier {
         if let allServicesNavigationAction {
             TopNavigationActions(actions: .one(allServicesNavigationAction), hasBackground: actionsHaveBackground)
         } else {
-            TopNavigationDecoration(image: Assets.tangemIcon, size: Metrics.logoSide)
+            Text("Tresor")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(DesignSystem.Color.textPrimary)
+                .fixedSize()
         }
     }
 

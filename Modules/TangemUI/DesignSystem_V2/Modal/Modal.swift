@@ -251,7 +251,7 @@ struct Modal<Header: View, Content: View>: View {
     private func leadingPolicy(_ policy: TopNavigation.LeadingPolicy) -> TopNavigation.LeadingPolicy {
         switch policy {
         case .automatic: .custom(.back { dismiss() })
-        case .custom, .none, .image: policy
+        case .custom, .none, .image, .brandTitle: policy
         }
     }
 

@@ -57,14 +57,8 @@ struct WelcomeView: View {
             }
         }
         .topNavigation(
-            leading: .image(Assets.newTangemLogo, height: 24),
-            actions: .one(
-                TopNavigation.Action(
-                    title: Localization.introductionButtonBuyTangem,
-                    accessibilityIdentifier: WelcomeAccessibilityIdentifiers.buyTangemButton,
-                    action: viewModel.onBuyTangemTap
-                )
-            )
+            leading: .brandTitle("Tresor"),
+            actions: nil
         )
         .environment(\.topNavigationDrawsBarBackground, false)
         .disabled(viewModel.isProcessing)
@@ -78,9 +72,17 @@ struct WelcomeView: View {
 
     @ViewBuilder
     private var videoBackground: some View {
-        switch viewModel.videoBackground {
-        case .shared(let videoViewModel):
-            LoopingVideoBackgroundView(viewModel: videoViewModel, fitsWithBlurredBackdropWhenWide: true)
+        ZStack {
+            DesignSystem.Color.bgPrimary
+            RadialGradient(
+                colors: [
+                    DesignSystem.Color.bgBrand.opacity(0.28),
+                    Color.clear,
+                ],
+                center: .top,
+                startRadius: 20,
+                endRadius: 420
+            )
         }
     }
 

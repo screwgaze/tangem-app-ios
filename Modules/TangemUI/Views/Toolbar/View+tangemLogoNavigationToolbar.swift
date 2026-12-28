@@ -13,7 +13,8 @@ import TangemAssets
 
 public extension View {
     private var tangemLogo: some View {
-        Assets.newTangemLogo.image
+        Text("Tresor")
+            .font(.system(size: 20, weight: .bold))
             .foregroundColor(DesignSystem.Color.iconPrimary)
     }
 

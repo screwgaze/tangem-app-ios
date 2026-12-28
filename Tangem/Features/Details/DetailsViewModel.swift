@@ -378,8 +378,7 @@ private extension DetailsViewModel {
     }
 
     func makeAddOrScanUserWalletViewModel() -> AddListItemButton.ViewData {
-        let isSaveUserWallets = AppSettings.shared.saveUserWallets
-        let title = isSaveUserWallets ? Localization.userWalletListAddButton : Localization.scanCardSettingsButton
+        let title = Localization.userWalletListAddButton
         let state: AddListItemButton.State = isScanning
             ? .loading
             : .enabled(action: weakify(self, forFunction: DetailsViewModel.addOrScanNewUserWallet))
@@ -388,28 +387,7 @@ private extension DetailsViewModel {
     }
 
     func setupGetSectionViewModels(availableSelection: TangemPayWalletSelectionType? = nil) {
-        var models = [
-            DefaultRowViewModel(
-                title: Localization.detailsBuyWallet,
-                accessibilityIdentifier: DetailsAccessibilityIdentifiers.buyWalletButton,
-                action: weakify(self, forFunction: DetailsViewModel.openBuyWallet)
-            ),
-        ]
-
-        if let availableSelection {
-            Analytics.log(.visaOnboardingPermanentButtonShowed)
-            models.append(
-                DefaultRowViewModel(
-                    title: Localization.tangempayGetTangemPay,
-                    accessibilityIdentifier: DetailsAccessibilityIdentifiers.getTangemPayButton,
-                    action: { [weak self] in
-                        self?.openGetTangemPay(availableSelection: availableSelection)
-                    }
-                )
-            )
-        }
-
-        getSectionViewModels = models
+        getSectionViewModels = []
     }
 
     func setupAppSettingsViewModel() {
@@ -452,11 +430,7 @@ private extension DetailsViewModel {
         params[.productType] = selectedUserWalletModel?.config.productType.rawValue
         Analytics.log(event: .buttonAddWallet, params: params, contextParams: .empty)
 
-        if FeatureProvider.isAvailable(.mobileWalletMultiCreation) {
-            addNewUserWallet()
-        } else {
-            openAddWalletTypeSelector()
-        }
+        addNewUserWallet()
     }
 
     func addNewUserWallet() {

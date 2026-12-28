@@ -116,6 +116,8 @@ public enum TopNavigation {
         case none
         /// Non-interactive image, e.g. a logo on a root screen.
         case image(ImageType, height: CGFloat)
+        /// Non-interactive brand wordmark text on a root screen.
+        case brandTitle(String)
     }
 }
 

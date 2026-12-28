@@ -13,9 +13,7 @@ struct AllServicesItemsProvider {
     @Injected(\.userWalletRepository) private var userWalletRepository: UserWalletRepository
 
     var actions: [AllServicesAction] {
-        FeatureProvider.isAvailable(.mobileWalletMultiCreation)
-            ? [Self.addWalletAction, Self.buyTangemAction]
-            : [Self.buyTangemAction]
+        [Self.addWalletAction]
     }
 
     var itemsPublisher: AnyPublisher<[AllServicesItem], Never> {

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,10 +26,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.tangem.Tangem</string>
+			<string>com.tresor.Tresor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>tangem</string>
+				<string>tresor</string>
 				<string>bitcoin</string>
 				<string>ethereum</string>
 				<string>litecoin</string>
@@ -52,41 +52,35 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NFCReaderUsageDescription</key>
-	<string>To Scan Smart Card</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To Scan QR Code or take a photo for support chat</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Use Face ID to allow save your card in the app</string>
+	<string>Use Face ID to unlock your wallets in Tresor</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app includes a third-party library with optional location features, which are not used</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>To Scan QR Code or share with support chat</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
-		<key>iCloud.com.tangem.Tangem</key>
+		<key>iCloud.com.tresor.Tresor</key>
 		<dict>
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Tangem</string>
+			<string>Tresor</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>None</string>
 		</dict>
-		<key>iCloud.com.tangem.TangemInternal</key>
+		<key>iCloud.com.tresor.TresorInternal</key>
 		<dict>
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Tangem Internal</string>
+			<string>Tresor Internal</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>None</string>
 		</dict>
 	</dict>
-	<key>NSUserActivityTypes</key>
-	<array>
-		<string>ScanTangemCardIntent</string>
-	</array>
 	<key>SUITE_NAME</key>
 	<string>$(SUITE_NAME)</string>
 	<key>UIApplicationSceneManifest</key>
@@ -114,7 +108,6 @@
 	<string>Launch Screen</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>nfc</string>
 		<string>armv7</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
@@ -130,10 +123,5 @@
 	</array>
 	<key>UIUserInterfaceStyle</key>
 	<string>Automatic</string>
-	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
-	<array>
-		<string>A000000812010208</string>
-		<string>D2760000850101</string>
-	</array>
 </dict>
 </plist>

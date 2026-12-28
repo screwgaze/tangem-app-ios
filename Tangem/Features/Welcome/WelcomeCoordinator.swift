@@ -348,12 +348,16 @@ extension WelcomeCoordinator {
 private extension WelcomeCoordinator {
     func presentCreateWallet() {
         analytics.logCreateWalletIntroScreenOpened()
+
+        guard FeatureProvider.isAvailable(.mobileSocialLogin) else {
+            analytics.logMobileWalletButton()
+            createMobileWalletShortcut()
+            return
+        }
+
         actionSheetViewModel = WelcomeCreateWalletActionFactory().make(
             callbacks: .init(
-                onHardware: { [weak self] in
-                    self?.analytics.logHardwareWalletButton()
-                    self?.dismissSheetThenPresentWelcomeStory()
-                },
+                onHardware: {},
                 onMobile: { [weak self] in
                     self?.analytics.logMobileWalletButton()
                     self?.createMobileWalletShortcut()
@@ -369,12 +373,9 @@ private extension WelcomeCoordinator {
 
     func presentExistingWallet() {
         analytics.logIHaveWalletIntroScreenOpened()
-        actionSheetViewModel = WelcomeExistingWalletActionFactory().make(
+        let sheet = WelcomeExistingWalletActionFactory().make(
             callbacks: .init(
-                onHardware: { [weak self] in
-                    self?.analytics.logSignInWithCardButton()
-                    self?.dismissSheetThenScanHardwareWallet()
-                },
+                onHardware: {},
                 onImport: { [weak self] in
                     self?.analytics.logImportExistingWalletButton()
                     self?.presentImportWalletIfAvailable()
@@ -386,6 +387,13 @@ private extension WelcomeCoordinator {
                 }
             )
         )
+
+        if !FeatureProvider.isAvailable(.mobileSocialLogin) {
+            actionSheetViewModel = sheet
+            presentImportWallet(showsBackButton: false)
+        } else {
+            actionSheetViewModel = sheet
+        }
     }
 
     /// The import sheet reports `Import Wallet Request` itself once cloud availability resolves.
@@ -399,16 +407,16 @@ private extension WelcomeCoordinator {
             return
         }
 
-        presentImportWallet()
+        presentImportWallet(showsBackButton: true)
     }
 
-    func presentImportWallet() {
+    func presentImportWallet(showsBackButton: Bool = true) {
         guard let parent = actionSheetViewModel else { return }
 
-        let goBack: () -> Void = { [weak self, weak parent] in
+        let goBack: (() -> Void)? = showsBackButton ? { [weak self, weak parent] in
             self?.logVisibleSheetDismissed(reason: .welcomeDismissBackButton)
             parent?.pushedImportSheet = nil
-        }
+        } : nil
 
         let openRecoveryPhrase: () -> Void = { [weak self] in
             self?.dismissSheet { coordinator in
@@ -687,11 +695,16 @@ private extension WelcomeCoordinator {
 
         guard createMobileWalletTask == nil else { return }
 
-        actionSheetViewModel?.setLoading(true, for: Constants.mobileCreateRowId)
+        if actionSheetViewModel != nil {
+            actionSheetViewModel?.setLoading(true, for: Constants.mobileCreateRowId)
+        } else {
+            rootViewModel?.set(isProcessing: true)
+        }
 
         createMobileWalletTask = Task { @MainActor [weak self] in
             defer {
                 self?.actionSheetViewModel?.setLoading(false, for: Constants.mobileCreateRowId)
+                self?.rootViewModel?.set(isProcessing: false)
                 self?.createMobileWalletTask = nil
             }
             guard let self else { return }

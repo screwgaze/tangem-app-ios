@@ -128,7 +128,7 @@ extension MobileUserWalletConfig: UserWalletConfig {
         case .resetToFactory: return .hidden
         case .hdWallets: return .available
         case .staking: return .available
-        case .referralProgram: return .available
+        case .referralProgram: return .hidden
         case .swapping: return .available
         case .displayHashesCount: return .available
         case .transactionHistory: return .hidden
@@ -153,7 +153,7 @@ extension MobileUserWalletConfig: UserWalletConfig {
         case .isBalanceRestrictionActive:
             return .available
         case .userWalletUpgrade:
-            return .available
+            return .hidden
         case .cardSettings:
             return .hidden
         case .nfcInteraction:
@@ -161,7 +161,7 @@ extension MobileUserWalletConfig: UserWalletConfig {
         case .transactionPayloadLimit:
             return .hidden
         case .tangemPay:
-            return .available
+            return .hidden
         case .walletAssetsDiscovery:
             return .available
         }

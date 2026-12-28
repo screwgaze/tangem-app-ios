@@ -30,7 +30,7 @@ enum IncomingActionConstants {
         "feedback.tangem.com",
     ]).union(attributionHosts)
 
-    static let appScheme = "tangem://"
+    static let appScheme = "tresor://"
     static let ndefPath = "ndef"
     static let onrampPath = "/onramp"
     static let onrampRedirectURL = "\(tangemDomain)\(onrampPath)"

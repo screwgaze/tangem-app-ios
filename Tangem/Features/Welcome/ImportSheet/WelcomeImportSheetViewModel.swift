@@ -18,7 +18,7 @@ final class WelcomeImportSheetViewModel: ObservableObject, Identifiable {
     let id = UUID()
     let title: String
     let subtitle: String?
-    let onBack: () -> Void
+    let onBack: (() -> Void)?
     let onClose: () -> Void
 
     /// The `Sheet` value this sheet reports in analytics; lives on the sheet so it can't
@@ -71,7 +71,7 @@ extension WelcomeImportSheetViewModel {
         let subtitle: String?
         let onRecoveryPhrase: () -> Void
         let onICloudBackup: ([MobileWalletBackup]) -> Void
-        let onBack: () -> Void
+        let onBack: (() -> Void)?
         let onClose: () -> Void
         let backupManager: MobileWalletBackupManager
     }

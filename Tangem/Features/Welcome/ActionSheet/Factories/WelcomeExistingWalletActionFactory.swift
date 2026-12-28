@@ -34,13 +34,6 @@ struct WelcomeExistingWalletActionFactory {
                 title: Localization.introductionButtonIHaveAWallet,
                 analyticsSheet: .welcomeIHaveWallet,
                 items: [
-                    WelcomeActionSheetItem(
-                        id: "hardware",
-                        icon: Assets.welcomeTangemActionIcon,
-                        title: Localization.introductionCreateWalletHardwareTitle,
-                        subtitle: Localization.introductionIHaveWalletHardwareDescription,
-                        action: callbacks.onHardware
-                    ),
                     appleSignInItem,
                     WelcomeActionSheetItem(
                         id: "import",

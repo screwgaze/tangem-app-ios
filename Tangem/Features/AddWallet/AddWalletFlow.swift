@@ -143,7 +143,7 @@ extension AddWalletFlow: MobileSocialWalletRoutable {
 
 private extension AddWalletFlow {
     func makeOptions() -> [AddWalletSheetOption] {
-        var options: [AddWalletSheetOption] = [.hardwareWallet]
+        var options: [AddWalletSheetOption] = []
 
         if FeatureProvider.isAvailable(.mobileSocialLogin) {
             options.append(.appleSignIn)

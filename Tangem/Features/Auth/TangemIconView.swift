@@ -11,11 +11,9 @@ import TangemAssets
 
 struct TangemIconView: View {
     var body: some View {
-        Assets.tangemIconBig.image
-            .renderingMode(.template)
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .frame(width: 96, height: 96)
+        Text("Tresor")
+            .font(.system(size: 36, weight: .bold))
+            .frame(height: 96)
     }
 
     static var namespaceId: String { "TangemIconViewAuth" }

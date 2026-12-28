@@ -100,7 +100,8 @@ public struct StoryView: View {
     }
 
     private var tangemLogo: some View {
-        Assets.newTangemLogo.image
+        Text("Tresor")
+            .font(.system(size: 20, weight: .bold))
             .padding(.leading, 16)
     }
 

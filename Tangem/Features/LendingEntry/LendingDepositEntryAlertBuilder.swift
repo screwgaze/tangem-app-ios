@@ -24,7 +24,7 @@ enum LendingDepositEntryAlertBuilder {
     static func updateRequiredAlert() -> AlertBinder {
         AlertBuilder.makeAlert(
             title: Localization.forceUpdateWarningTitle,
-            message: "Update Tangem to the latest version to use Lending on Aave.",
+            message: "Update Tresor to the latest version to use Lending on Aave.",
             primaryButton: .default(Text(Localization.forceUpdateRequiredAction), action: AppStoreOpener.open),
             secondaryButton: .cancel(Text(Localization.commonClose))
         )

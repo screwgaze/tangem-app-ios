@@ -34,13 +34,6 @@ struct WelcomeCreateWalletActionFactory {
                 title: Localization.introductionButtonCreateWallet,
                 analyticsSheet: .createWallet,
                 items: [
-                    WelcomeActionSheetItem(
-                        id: "hardware",
-                        icon: Assets.welcomeTangemActionIcon,
-                        title: Localization.introductionCreateWalletHardwareTitle,
-                        subtitle: Localization.introductionCreateWalletHardwareDescription,
-                        action: callbacks.onHardware
-                    ),
                     appleSignUpItem,
                     WelcomeActionSheetItem(
                         id: "mobile",

@@ -16,8 +16,8 @@ final class WelcomeViewModel: ObservableObject {
     @Injected(\.welcomeAnalyticsProvider)
     private var analytics: WelcomeAnalyticsProvider
 
-    /// `nil` while the background hands one episode over to the next and no text belongs on screen.
-    @Published private(set) var scene: WelcomeScene?
+    /// Active welcome headline scene (kept on `.store` without hardware promo video cycling).
+    @Published private(set) var scene: WelcomeScene? = .store
 
     @Published private(set) var isProcessing = false
 
@@ -34,8 +34,6 @@ final class WelcomeViewModel: ObservableObject {
         videoBackground = .shared(
             LoopingVideoBackgroundViewModel(provider: WelcomeLoopingVideoProvider(urlProvider: videoProvider))
         )
-
-        bind()
     }
 
     func onFirstAppear() {
@@ -66,13 +64,6 @@ final class WelcomeViewModel: ObservableObject {
 
     func set(isProcessing: Bool) {
         self.isProcessing = isProcessing
-    }
-
-    private func bind() {
-        videoBackground.playbackTime
-            .map(WelcomeScene.scene(at:))
-            .removeDuplicates()
-            .assign(to: &$scene)
     }
 }
 

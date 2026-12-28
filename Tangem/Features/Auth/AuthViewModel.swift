@@ -419,12 +419,7 @@ private extension AuthViewModel {
 private extension AuthViewModel {
     func addWallet() {
         logAddWalletTapAnalytics()
-
-        if FeatureProvider.isAvailable(.mobileWalletMultiCreation) {
-            openAddWallet()
-        } else {
-            scanCard()
-        }
+        openAddWallet()
     }
 
     func openAddWallet() {

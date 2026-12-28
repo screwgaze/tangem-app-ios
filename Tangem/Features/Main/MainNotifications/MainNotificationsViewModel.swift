@@ -118,7 +118,7 @@ private extension MainNotificationsViewModel {
                     sections.append(.marketing(marketing))
                 }
 
-                let banners = systemItems + (visibility.isTangemPayPromoVisible ? promoItems : [])
+                let banners = systemItems
                 if !banners.isEmpty {
                     sections.append(.systemBanners(banners))
                 }

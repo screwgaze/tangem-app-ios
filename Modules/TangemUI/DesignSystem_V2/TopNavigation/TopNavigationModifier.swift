@@ -58,7 +58,7 @@ struct TopNavigationModifier<Slot: View>: ViewModifier {
         switch leadingPolicy {
         case .automatic: drawsLegacyBack ? .back { dismiss() } : nil
         case .custom(let action): action
-        case .none, .image: nil
+        case .none, .image, .brandTitle: nil
         }
     }
 
@@ -104,6 +104,8 @@ struct TopNavigationModifier<Slot: View>: ViewModifier {
     private var leadingContent: some ToolbarContent {
         if case .image(let image, let height) = leadingPolicy {
             leadingImageContent(image, height: height)
+        } else if case .brandTitle(let title) = leadingPolicy {
+            leadingBrandTitleContent(title)
         } else if let leading = resolvedLeading {
             if #available(iOS 26.0, *) {
                 ToolbarItem(placement: .topBarLeading) {
@@ -117,6 +119,27 @@ struct TopNavigationModifier<Slot: View>: ViewModifier {
                 }
             }
         }
+    }
+
+    @ToolbarContentBuilder
+    private func leadingBrandTitleContent(_ title: String) -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) {
+                leadingBrandTitle(title)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) {
+                leadingBrandTitle(title)
+            }
+        }
+    }
+
+    private func leadingBrandTitle(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 22, weight: .bold))
+            .foregroundStyle(DesignSystem.Color.textPrimary)
+            .fixedSize()
     }
 
     @ToolbarContentBuilder
