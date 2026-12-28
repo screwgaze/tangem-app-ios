@@ -10,11 +10,12 @@ import SwiftUI
 
 public extension EnvironmentValues {
     var verticalBarEdge: HorizontalEdge? {
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             return toolbarVerticalEdge
-        } else {
-            return nil
         }
+        #endif
+        return nil
     }
 }
 
@@ -43,11 +44,15 @@ private struct VerticalBarPreferringToolbarContentWrapper<Content: ToolbarConten
 
     @ToolbarContentBuilder
     var body: some ToolbarContent {
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             content.axisBehavior(isPreferred ? .verticalPreferred : .automatic)
         } else {
             content
         }
+        #else
+        content
+        #endif
     }
 }
 
@@ -58,10 +63,14 @@ private struct VerticalBarPreferringCustomizableToolbarContentWrapper<Content: C
 
     @ToolbarContentBuilder
     var body: some CustomizableToolbarContent {
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *) {
             content.axisBehavior(isPreferred ? .verticalPreferred : .automatic)
         } else {
             content
         }
+        #else
+        content
+        #endif
     }
 }

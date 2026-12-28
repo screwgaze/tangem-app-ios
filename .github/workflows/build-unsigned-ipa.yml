@@ -20,6 +20,14 @@ on:
           - "Release(production)"
           - "Release(internal)"
           - "Debug(production)"
+      runner:
+        description: "GitHub macOS runner image"
+        required: false
+        default: "macos-26"
+        type: choice
+        options:
+          - "macos-26"
+          - "xcode-27"
   push:
     branches:
       - master
@@ -32,7 +40,7 @@ on:
 jobs:
   build-unsigned-ipa:
     name: Build Tresor Unsigned IPA
-    runs-on: xcode-27
+    runs-on: ${{ github.event.inputs.runner || 'macos-26' }}
     timeout-minutes: 90
 
     env:
@@ -54,9 +62,11 @@ jobs:
 
           if [ -n "$DESIRED_VERSION" ] && [ -d "/Applications/Xcode_${DESIRED_VERSION}.app" ]; then
             SELECTED_XCODE="/Applications/Xcode_${DESIRED_VERSION}.app"
-          elif ls -d /Applications/Xcode_27*.app >/dev/null 2>&1; then
-            SELECTED_XCODE="$(ls -d /Applications/Xcode_27*.app | sort -V | tail -n 1)"
-          elif [ -d "/Applications/Xcode.app" ]; then
+          elif ls -d /Applications/Xcode_[0-9]*.app >/dev/null 2>&1; then
+            SELECTED_XCODE="$(ls -d /Applications/Xcode_[0-9]*.app | grep -viE 'beta|_rc' | sort -V | tail -n 1 || true)"
+          fi
+
+          if [ -z "$SELECTED_XCODE" ] && [ -d "/Applications/Xcode.app" ]; then
             SELECTED_XCODE="/Applications/Xcode.app"
           fi
 

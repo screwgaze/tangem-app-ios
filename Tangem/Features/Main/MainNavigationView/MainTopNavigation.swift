@@ -176,11 +176,15 @@ private enum Metrics {
 private extension View {
     @ViewBuilder
     func navigationBarNeverMinimizes() -> some View {
+        #if compiler(>=6.4)
         if #available(iOS 27.0, *) {
             toolbarMinimizationBehavior(.never, for: .navigationBar)
         } else {
             self
         }
+        #else
+        self
+        #endif
     }
 }
 
