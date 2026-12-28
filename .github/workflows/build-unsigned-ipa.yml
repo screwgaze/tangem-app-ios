@@ -36,9 +36,8 @@ jobs:
     timeout-minutes: 90
 
     env:
-      SCHEME: ${{ inputs.scheme || 'Tangem' }}
-      CONFIGURATION: ${{ inputs.configuration || 'Release(production)' }}
-      DERIVED_DATA: ${{ runner.temp }}/DerivedData
+      SCHEME: ${{ github.event.inputs.scheme || 'Tangem' }}
+      CONFIGURATION: ${{ github.event.inputs.configuration || 'Release(production)' }}
 
     steps:
       - name: Checkout repository
@@ -83,6 +82,7 @@ jobs:
       - name: Build unsigned iOS app
         run: |
           set -euo pipefail
+          DERIVED_DATA="${RUNNER_TEMP}/DerivedData"
           mkdir -p build
           xcodebuild build \
             -project TangemApp.xcodeproj \
@@ -105,6 +105,7 @@ jobs:
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
+          DERIVED_DATA="${RUNNER_TEMP}/DerivedData"
           PRODUCTS_DIR="${DERIVED_DATA}/Build/Products/${CONFIGURATION}-iphoneos"
           echo "Looking for .app bundle in ${PRODUCTS_DIR}..."
           ls -la "${PRODUCTS_DIR}"
