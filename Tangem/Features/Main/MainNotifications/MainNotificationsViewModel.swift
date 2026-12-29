@@ -107,8 +107,6 @@ private extension MainNotificationsViewModel {
             .receiveOnMain()
             .assign(to: &$tangemPayPromoItems)
 
-        let marketing = promotionNotificationsViewModel
-
         Publishers
             .CombineLatest3($systemBannerItems, $tangemPayPromoItems, $visibility)
             .map { systemItems, _, _ -> [MainNotificationSection] in
