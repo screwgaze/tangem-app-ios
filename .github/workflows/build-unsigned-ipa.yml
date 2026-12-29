@@ -26,13 +26,113 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Unpack vendored SwiftPM dependencies
+      - name: Unpack and normalize vendored SwiftPM dependencies
         run: |
           set -euo pipefail
           cat SPM_dependencies.part* > SPM_dependencies.tar.gz
           tar -xzf SPM_dependencies.tar.gz
           rm -f SPM_dependencies.tar.gz
           test -d vendor/ios_dependencies/checkouts
+          chmod -R u+w vendor/ios_dependencies
+
+          # Rewrite remote GitHub URLs in vendored and local Package.swift manifests to point
+          # directly to the already-vendored local checkouts. This avoids duplicate local+remote
+          # package identities (and the xctest-dynamic-overlay vs swift-issue-reporting clash)
+          # that crash Xcode's DependencyPackagesGroup.sortedInsert during resolution.
+          python3 - << 'PYEOF'
+          import glob, os, re
+
+          checkouts_dir = "vendor/ios_dependencies/checkouts"
+          pkgs = {
+              d.lower(): d
+              for d in os.listdir(checkouts_dir)
+              if os.path.isdir(os.path.join(checkouts_dir, d))
+          }
+          alias = {"xctest-dynamic-overlay": "swift-issue-reporting"}
+
+          def rewrite_manifest(path, rel_prefix):
+              with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                  text = f.read()
+
+              out = []
+              i = 0
+              n = len(text)
+              replaced = 0
+              remapped_xctest = False
+
+              while i < n:
+                  idx = text.find(".package(", i)
+                  if idx == -1:
+                      out.append(text[i:])
+                      break
+                  out.append(text[i:idx])
+                  j = idx + len(".package(")
+                  depth = 1
+                  in_str = False
+                  esc = False
+                  while j < n and depth > 0:
+                      ch = text[j]
+                      if in_str:
+                          if esc:
+                              esc = False
+                          elif ch == "\\":
+                              esc = True
+                          elif ch == '"':
+                              in_str = False
+                      else:
+                          if ch == '"':
+                              in_str = True
+                          elif ch == "(":
+                              depth += 1
+                          elif ch == ")":
+                              depth -= 1
+                      j += 1
+
+                  call = text[idx:j]
+                  m_url = re.search(r'url\s*:\s*"(https?://[^"]+)"', call)
+                  if m_url:
+                      url = m_url.group(1)
+                      slug = url.rstrip("/").split("/")[-1]
+                      if slug.endswith(".git"):
+                          slug = slug[:-4]
+                      slug_lower = slug.lower()
+                      key = alias.get(slug_lower, slug_lower)
+                      if key in pkgs:
+                          if slug_lower == "xctest-dynamic-overlay":
+                              remapped_xctest = True
+                          target_dir = pkgs[key]
+                          m_name = re.search(r'name\s*:\s*"([^"]+)"', call)
+                          if m_name:
+                              new_call = f'.package(name: "{m_name.group(1)}", path: "{rel_prefix}/{target_dir}")'
+                          else:
+                              new_call = f'.package(path: "{rel_prefix}/{target_dir}")'
+                          out.append(new_call)
+                          replaced += 1
+                          i = j
+                          continue
+
+                  out.append(call)
+                  i = j
+
+              new_text = "".join(out)
+              if remapped_xctest:
+                  new_text = new_text.replace('package: "xctest-dynamic-overlay"', 'package: "swift-issue-reporting"')
+
+              if new_text != text:
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(new_text)
+              return replaced
+
+          total = 0
+          for m in sorted(glob.glob(f"{checkouts_dir}/*/Package*.swift")):
+              total += rewrite_manifest(m, "..")
+
+          for local_pkg in ["TangemFirebaseDynamicShim/Package.swift", "TangemMacro/Package.swift"]:
+              if os.path.exists(local_pkg):
+                  total += rewrite_manifest(local_pkg, "../vendor/ios_dependencies/checkouts")
+
+          print(f"Normalized {total} SwiftPM dependency declarations to local vendored checkouts.")
+          PYEOF
 
       - name: Build unsigned iOS app
         run: |
