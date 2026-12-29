@@ -68,7 +68,7 @@ class DeprecationService {
 
 extension DeprecationService: DeprecationServicing {
     var deprecationWarnings: [GeneralNotificationEvent] {
-        [systemDeprecationWarning, appDeprecationWarning].compactMap { $0 }
+        []
     }
 
     func didDismissSystemDeprecationWarning() {

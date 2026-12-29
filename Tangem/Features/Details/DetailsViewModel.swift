@@ -399,18 +399,7 @@ private extension DetailsViewModel {
     }
 
     func setupSupportSectionModels() {
-        supportSectionModels = [
-            DefaultRowViewModel(
-                title: Localization.commonContactSupport,
-                accessibilityIdentifier: DetailsAccessibilityIdentifiers.contactSupportButton,
-                action: weakify(self, forFunction: DetailsViewModel.selectSupport)
-            ),
-            DefaultRowViewModel(
-                title: Localization.disclaimerTitle,
-                accessibilityIdentifier: DetailsAccessibilityIdentifiers.termsOfServiceButton,
-                action: weakify(self, forFunction: DetailsViewModel.openTOS)
-            ),
-        ]
+        supportSectionModels = []
     }
 
     func setupEnvironmentSetupSection() {

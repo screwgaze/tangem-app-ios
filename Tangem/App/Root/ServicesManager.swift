@@ -218,55 +218,24 @@ extension CommonServicesManager: ServicesManager {
 
         AppLogger.info("Start services initializing")
 
-        configureFirebase()
-
         configureForUITests()
 
         SettingsMigrator.migrateIfNeeded()
 
         TangemLoggerConfigurator().initialize()
-        TangemPayMocksConfigurator().initialize()
-        TangemPayAppleWalletConfigurator().initialize()
 
         recordStartAppUsageDate()
         isFirstLaunch = recordAppLaunch() == 0
 
-        AmplitudeWrapper.shared.configure()
-        experimentService.configure()
-        AppsFlyerWrapper.shared.configure(delegate: delegate)
-        customerIOWrapper.configure()
-
-        configureBlockchainSdkExceptionHandler()
-
-        BackendAuthenticationRegistrar.configure()
-        silentPushHandlersStorage.initialize()
-
-        sellService.initialize()
         apiListProvider.initialize()
-        userWalletPushNotificationsService.initialize()
-        pushNotificationsInteractor.initialize()
-        notificationBadgeService.initialize()
-        stakingPendingHashesSender?.sendHashesIfNeeded()
-        storiesPrefetchManager.prefetch(for: .appStart)
-        geoEligibilityService.initialize()
-        // The OTel resource carries the country, and it is fixed once the pipeline starts
-        openTelemetryWrapper.configure()
         wcService.initialize()
         eTagStorage.initialize()
         mobileAccessCodeCleaner.initialize()
         stateStorageProvider.initialize()
         tokenSelectorStateStorage.initialize()
         SendFeatureProvider.shared.loadFeaturesAvailability()
-        gaslessTransactionsNetworkManager.initialize()
-        mobileUpgradeBannerStorageManager.initialize()
         mobileFinishActivationManager.initialize()
-        mainScreenPromoSheetInteractor.initialize()
-        stakingTargetAmountLimitProvider.initialize()
-        // Refresh the cached app-versions DTO once per session. Applied on the next launch.
-        forceUpdateService.refreshCache()
         appDatabase.initialize()
-        MCPModuleFactory.configure()
-        mcpSessionsCleaner.initialize()
     }
 
     /// Some services should be initialized later, in SceneDelegate to bypass locked keychain during preheating
@@ -280,21 +249,8 @@ extension CommonServicesManager: ServicesManager {
 
         await userWalletRepository.initialize()
 
-        // A referral saved before there was a wallet is bound now that the wallets are known.
-        referralService.retryBindingIfNeeded()
-
         if isFirstLaunch {
             await KeychainCleaner.cleanAllData()
-        }
-
-        walletCardsBackupReportService.initialize()
-
-        marketingActivityBindingService.initialize()
-
-        promoCampaignsRepository.initialize()
-
-        Task {
-            await BackendAuthenticationRegistrar.registerDevice()
         }
 
         _initialized = true

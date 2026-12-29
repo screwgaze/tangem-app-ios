@@ -15,18 +15,7 @@ import TangemFoundation
 /// the prompt is up to `CommonRateAppController`.
 final class RateAppService {
     var isEligiblePublisher: AnyPublisher<Bool, Never> {
-        Publishers
-            .MergeMany([
-                $userRespondedToLastRequestedReview.mapToVoid().eraseToAnyPublisher(),
-                $userDismissedLastRequestedReviewDate.mapToVoid().eraseToAnyPublisher(),
-                $userDismissedLastRequestedReviewLaunchCount.mapToVoid().eraseToAnyPublisher(),
-                $positiveBalanceAppearanceDate.mapToVoid().eraseToAnyPublisher(),
-                $positiveBalanceAppearanceLaunchCount.mapToVoid().eraseToAnyPublisher(),
-            ])
-            .withWeakCaptureOf(self)
-            .map { service, _ in service.isEligible }
-            .removeDuplicates()
-            .eraseToAnyPublisher()
+        Just(false).eraseToAnyPublisher()
     }
 
     @AppStorageCompat(StorageKeys.didAttemptMigrationFromLegacyRateApp)

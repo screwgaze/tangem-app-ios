@@ -43,16 +43,16 @@
     ],
     "algorand": [
         {
+            "type": "public",
+            "url": "https://mainnet-api.algonode.cloud/"
+        },
+        {
             "type": "private",
             "name": "nownodes"
         },
         {
             "type": "private",
             "name": "getblock"
-        },
-        {
-            "type": "public",
-            "url": "https://mainnet-api.algonode.cloud/"
         }
     ],
     "apechain": [
@@ -103,10 +103,6 @@
     ],
     "arbitrum-one": [
         {
-            "type": "private",
-            "name": "blink"
-        },
-        {
             "type": "public",
             "url": "https://arb1.arbitrum.io/rpc/"
         },
@@ -128,6 +124,10 @@
         },
         {
             "type": "private",
+            "name": "blink"
+        },
+        {
+            "type": "private",
             "name": "getblock"
         },
         {
@@ -141,16 +141,16 @@
     ],
     "arc": [
         {
+            "type": "public",
+            "url": "https://rpc.mainnet.arc.io"
+        },
+        {
             "type": "private",
             "name": "quicknode"
         },
         {
             "type": "private",
             "name": "alchemy"
-        },
-        {
-            "type": "public",
-            "url": "https://rpc.mainnet.arc.io"
         }
     ],
     "areon-network": [
@@ -185,12 +185,12 @@
             "url": "https://aurora.drpc.org/"
         },
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://1rpc.io/aurora/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "avalanche": [
@@ -209,16 +209,16 @@
     ],
     "base": [
         {
-            "type": "private",
-            "name": "blink"
-        },
-        {
             "type": "public",
             "url": "https://mainnet.base.org/"
         },
         {
             "type": "public",
             "url": "https://base-rpc.publicnode.com/"
+        },
+        {
+            "type": "private",
+            "name": "blink"
         },
         {
             "type": "private",
@@ -249,12 +249,12 @@
     ],
     "binance-smart-chain": [
         {
-            "type": "private",
-            "name": "blink"
-        },
-        {
             "type": "public",
             "url": "https://bsc-dataseed.binance.org/"
+        },
+        {
+            "type": "private",
+            "name": "blink"
         },
         {
             "type": "private",
@@ -271,18 +271,6 @@
     ],
     "bitcoin": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
-            "type": "private",
-            "name": "blockchair"
-        },
-        {
-            "type": "private",
-            "name": "blockcypher"
-        },
-        {
             "type": "public",
             "url": "https://bitcoin-rpc.publicnode.com/"
         },
@@ -293,9 +281,25 @@
         {
             "type": "public",
             "url": "https://bitcoin-mainnet.gateway.tatum.io/"
+        },
+        {
+            "type": "private",
+            "name": "blockchair"
+        },
+        {
+            "type": "private",
+            "name": "blockcypher"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "bitcoin-cash": [
+        {
+            "type": "private",
+            "name": "blockchair"
+        },
         {
             "type": "private",
             "name": "nownodes"
@@ -303,10 +307,6 @@
         {
             "type": "private",
             "name": "getblock"
-        },
-        {
-            "type": "private",
-            "name": "blockchair"
         }
     ],
     "bitrock": [
@@ -368,15 +368,15 @@
     "cardano": [
         {
             "type": "private",
+            "name": "adalite"
+        },
+        {
+            "type": "private",
             "name": "nownodes"
         },
         {
             "type": "private",
             "name": "getblock"
-        },
-        {
-            "type": "private",
-            "name": "adalite"
         }
     ],
     "casper-network": [
@@ -391,16 +391,16 @@
     ],
     "chia": [
         {
+            "type": "public",
+            "url": "https://api.coinset.org/"
+        },
+        {
             "type": "private",
             "name": "tangemChia"
         },
         {
             "type": "private",
             "name": "tangemChia3"
-        },
-        {
-            "type": "public",
-            "url": "https://api.coinset.org/"
         }
     ],
     "chiliz": [
@@ -494,19 +494,19 @@
     "dash": [
         {
             "type": "private",
-            "name": "nownodes"
-        },
-        {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
-            "type": "private",
             "name": "blockchair"
         },
         {
             "type": "private",
             "name": "blockcypher"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "decimal": [
@@ -544,19 +544,19 @@
     "dogecoin": [
         {
             "type": "private",
-            "name": "nownodes"
-        },
-        {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
-            "type": "private",
             "name": "blockchair"
         },
         {
             "type": "private",
             "name": "blockcypher"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "electroneum": [
@@ -599,10 +599,6 @@
     ],
     "ethereum": [
         {
-            "type": "private",
-            "name": "blink"
-        },
-        {
             "type": "public",
             "url": "https://ethereum-rpc.publicnode.com/"
         },
@@ -620,6 +616,10 @@
         },
         {
             "type": "private",
+            "name": "blink"
+        },
+        {
+            "type": "private",
             "name": "nownodes"
         },
         {
@@ -633,14 +633,6 @@
     ],
     "ethereum-classic": [
         {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://etc.etcdesktop.com/"
         },
@@ -651,6 +643,14 @@
         {
             "type": "public",
             "url": "https://geth-at.etc-network.info/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "ethereumfair": [
@@ -661,12 +661,12 @@
     ],
     "ethereum-pow-iou": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://mainnet.ethereumpow.org/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "fact0rn": [
@@ -685,16 +685,8 @@
     ],
     "fantom": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://rpcapi.fantom.network/"
-        },
-        {
-            "type": "private",
-            "name": "getblock"
         },
         {
             "type": "public",
@@ -703,6 +695,14 @@
         {
             "type": "public",
             "url": "https://rpc.ankr.com/fantom/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "filecoin": [
@@ -725,10 +725,6 @@
     ],
     "flare-network": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://flare-api.flare.network/ext/bc/C/rpc/"
         },
@@ -743,6 +739,10 @@
         {
             "type": "public",
             "url": "https://flare.solidifi.app/ext/C/rpc/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "gonka": [
@@ -819,12 +819,12 @@
     ],
     "kaspa": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://api.kaspa.org/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "kava": [
@@ -833,12 +833,12 @@
             "url": "https://evm.kava.io/"
         },
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://evm2.kava.io/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "koinos": [
@@ -847,12 +847,12 @@
             "url": "https://api.koinos.io/"
         },
         {
-            "type": "private",
-            "name": "koinospro"
-        },
-        {
             "type": "public",
             "url": "https://api.koinosblocks.com/"
+        },
+        {
+            "type": "private",
+            "name": "koinospro"
         }
     ],
     "kusama": [
@@ -914,19 +914,19 @@
     "litecoin": [
         {
             "type": "private",
-            "name": "nownodes"
-        },
-        {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
-            "type": "private",
             "name": "blockchair"
         },
         {
             "type": "private",
             "name": "blockcypher"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "manta-pacific": [
@@ -975,6 +975,10 @@
             "url": "https://rpc1.monad.xyz/"
         },
         {
+            "type": "public",
+            "url": "https://rpc.monad.xyz/"
+        },
+        {
             "type": "private",
             "name": "quicknode"
         },
@@ -985,24 +989,12 @@
         {
             "type": "private",
             "name": "tatum"
-        },
-        {
-            "type": "public",
-            "url": "https://rpc.monad.xyz/"
         }
     ],
     "moonbeam": [
         {
             "type": "public",
             "url": "https://rpc.api.moonbeam.network/"
-        },
-        {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
-            "type": "private",
-            "name": "getblock"
         },
         {
             "type": "public",
@@ -1023,6 +1015,14 @@
         {
             "type": "public",
             "url": "https://endpoints.omniatech.io/v1/moonbeam/mainnet/public/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "moonriver": [
@@ -1191,10 +1191,6 @@
             "url": "https://zkevm-rpc.com/"
         },
         {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
             "type": "public",
             "url": "https://polygon-zkevm.drpc.org/"
         },
@@ -1205,6 +1201,10 @@
         {
             "type": "public",
             "url": "https://polygon-zkevm-mainnet.public.blastapi.io/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "public-masterpiece": [
@@ -1239,12 +1239,12 @@
             "url": "https://rpc.pulsechain.com/"
         },
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://rpc-pulsechain.g4mm4.io/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "quai-network": [
@@ -1279,12 +1279,12 @@
     ],
     "robinhood": [
         {
-            "type": "private",
-            "name": "blink"
-        },
-        {
             "type": "public",
             "url": "https://rpc.mainnet.chain.robinhood.com"
+        },
+        {
+            "type": "private",
+            "name": "blink"
         },
         {
             "type": "private",
@@ -1357,19 +1357,23 @@
             "url": "https://shibarium.drpc.org"
         },
         {
+            "type": "public",
+            "url": "https://rpc.shibarium.shib.io/"
+        },
+        {
             "type": "private",
             "name": "nownodes"
         },
         {
             "type": "private",
             "name": "getblock"
-        },
-        {
-            "type": "public",
-            "url": "https://rpc.shibarium.shib.io/"
         }
     ],
     "solana": [
+        {
+            "type": "private",
+            "name": "solana"
+        },
         {
             "type": "private",
             "name": "blink"
@@ -1377,10 +1381,6 @@
         {
             "type": "private",
             "name": "quicknode"
-        },
-        {
-            "type": "private",
-            "name": "solana"
         },
         {
             "type": "private",
@@ -1421,12 +1421,12 @@
             "url": "https://fullnode.mainnet.sui.io/"
         },
         {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
             "type": "public",
             "url": "https://rpc-mainnet.suiscan.xyz/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         },
         {
             "type": "private",
@@ -1449,22 +1449,22 @@
             "url": "https://rpc.telos.net/"
         },
         {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
             "type": "public",
             "url": "https://telos-evm.rpc.thirdweb.com/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "terra": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://terra-classic-lcd.publicnode.com/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "terra-2": [
@@ -1483,16 +1483,16 @@
             "url": "https://rpc.tzbeta.net/"
         },
         {
+            "type": "public",
+            "url": "https://mainnet.smartpy.io/"
+        },
+        {
             "type": "private",
             "name": "nownodes"
         },
         {
             "type": "private",
             "name": "getblock"
-        },
-        {
-            "type": "public",
-            "url": "https://mainnet.smartpy.io/"
         }
     ],
     "the-open-network": [
@@ -1535,10 +1535,6 @@
     ],
     "vechain": [
         {
-            "type": "private",
-            "name": "nownodes"
-        },
-        {
             "type": "public",
             "url": "https://mainnet.vecha.in/"
         },
@@ -1557,13 +1553,13 @@
         {
             "type": "public",
             "url": "https://mainnet.veblocks.net/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "xdai": [
-        {
-            "type": "private",
-            "name": "getblock"
-        },
         {
             "type": "public",
             "url": "https://gnosis-rpc.publicnode.com/"
@@ -1579,6 +1575,10 @@
         {
             "type": "public",
             "url": "https://0xrpc.io/gno/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         }
     ],
     "xdc-network": [
@@ -1589,10 +1589,6 @@
         {
             "type": "public",
             "url": "https://rpc.ankr.com/xdc/"
-        },
-        {
-            "type": "private",
-            "name": "nownodes"
         },
         {
             "type": "public",
@@ -1609,6 +1605,10 @@
         {
             "type": "public",
             "url": "https://rpc1.xinfin.network/"
+        },
+        {
+            "type": "private",
+            "name": "nownodes"
         }
     ],
     "xodex": [
@@ -1659,10 +1659,6 @@
     ],
     "zksync": [
         {
-            "type": "private",
-            "name": "getblock"
-        },
-        {
             "type": "public",
             "url": "https://mainnet.era.zksync.io/"
         },
@@ -1673,6 +1669,10 @@
         {
             "type": "public",
             "url": "https://zksync.meowrpc.com/"
+        },
+        {
+            "type": "private",
+            "name": "getblock"
         },
         {
             "type": "private",

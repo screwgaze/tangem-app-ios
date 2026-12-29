@@ -33,38 +33,7 @@ final class MainScreenPromoSheetProvider {
     }
 
     func onMainScreenAppear(isPushRequestScheduled: Bool) {
-        guard interactor.claimFirstMainScreenAppearance() else {
-            return
-        }
-
-        let presentationSettings = interactor.presentationSettings
-        let eligibleManagers = managers.filter { !interactor.hasShownSheet(managerId: $0.id) && $0.canHandlePresentation(presentationSettings) }
-
-        guard let firstManager = eligibleManagers.first, let host else {
-            return
-        }
-
-        guard !isPushRequestScheduled else {
-            firstManager.logSkipped(.surfaceBusy)
-            return
-        }
-
-        let surfaceBusyPublisher = Publishers.MergeMany(host.busySurfacePublishers)
-            .filter { $0 }
-            .map { _ in Decision.skip(firstManager, reason: .surfaceBusy) }
-
-        let sourcesDecisionPublisher = eligibleManagers
-            .map { $0.statePublisher.receiveOnMain().prepend(.preparing) }
-            .combineLatest()
-            .compactMap { Self.decision(for: $0, of: eligibleManagers) }
-
-        decisionSubscription = surfaceBusyPublisher
-            .merge(with: sourcesDecisionPublisher)
-            .first()
-            .withWeakCaptureOf(self)
-            .sink { provider, decision in
-                provider.apply(decision)
-            }
+        // Promotional sheets disabled for personal wallet build.
     }
 
     private func apply(_ decision: Decision) {

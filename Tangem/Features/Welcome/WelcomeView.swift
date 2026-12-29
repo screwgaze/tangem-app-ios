@@ -120,9 +120,6 @@ struct WelcomeView: View {
                 .size(.x12)
                 .accessibilityIdentifier(WelcomeAccessibilityIdentifiers.existingWalletButton)
             }
-
-            footer
-                .padding(.horizontal, 24)
         }
         .padding(.horizontal, 16)
         .padding(.top, 15)

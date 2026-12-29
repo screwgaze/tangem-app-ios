@@ -12,11 +12,7 @@ struct JailbreakWarningUtil {
     private let rtcUtil = RTCUtil()
 
     func shouldShowWarning() -> Bool {
-        if AppSettings.shared.jailbreakWarningWasShown {
-            return false
-        }
-
-        return rtcUtil.checkStatus().hasIssues
+        false
     }
 
     func setWarningShown() {

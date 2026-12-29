@@ -21,14 +21,6 @@ class StartupProcessor {
     }
 
     func getStartupOption() -> StartupOption {
-        if let reason = forceUpdateService.startupBlockingReason {
-            return .forceUpdate(reason)
-        }
-
-        if jailbreakWarningUtil.shouldShowWarning() {
-            return .jailbreakWarning
-        }
-
         guard servicesManager.initialized else {
             return .launchScreen
         }

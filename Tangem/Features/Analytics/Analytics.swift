@@ -104,49 +104,11 @@ class Analytics {
     // MARK: - Private
 
     fileprivate static func log(error: Error, params: [ParameterKey: String] = [:]) {
-        var params = params
-
-        switch error {
-        case is WCTransactionSignError:
-            params[.error] = error.localizedDescription
-            let nsError = NSError(
-                domain: "WalletConnect Error",
-                code: 0,
-                userInfo: params.dictionaryParams
-            )
-            Crashlytics.crashlytics().record(error: nsError)
-
-        case let sdkError as TangemSdkError:
-            params[.errorKey] = String(describing: sdkError)
-            let nsError = NSError(
-                domain: "Tangem SDK Error #\(sdkError.code)",
-                code: sdkError.code,
-                userInfo: params.dictionaryParams
-            )
-            Crashlytics.crashlytics().record(error: nsError)
-
-        default:
-            Crashlytics.crashlytics().record(error: error)
-        }
+        // Telemetry and third-party crash reporting disabled for personal wallet build.
     }
 
     private static func assertCanSend(event: Event, limit: EventLimit) -> Bool {
-        guard limit.isLimited else {
-            return true
-        }
-
-        let extraEventId = limit.extraEventId.map { "_\($0)" } ?? ""
-        let eventId = event.rawValue + extraEventId
-
-        var eventIds = analyticsContext.value(forKey: .limitedEvents, scope: limit.contextScope) as? [String] ?? []
-
-        if eventIds.contains(eventId) {
-            return false
-        }
-
-        eventIds.append(eventId)
-        analyticsContext.set(value: eventIds, forKey: .limitedEvents, scope: limit.contextScope)
-        return true
+        false
     }
 
     private static func logEventInternal(
@@ -157,21 +119,7 @@ class Analytics {
         limit: Analytics.EventLimit = .unlimited,
         otelParamOverrides: [ParameterKey: String] = [:]
     ) {
-        if AppEnvironment.current.isXcodePreview {
-            return
-        }
-
-        guard assertCanSend(event: event, limit: limit) else {
-            return
-        }
-
-        logInternal(
-            event.rawValue,
-            params: params.dictionaryParams,
-            contextParams: contextParams,
-            analyticsSystems: analyticsSystems,
-            otelParamOverrides: otelParamOverrides
-        )
+        // Analytics disabled for personal wallet build.
     }
 
     private static func logInternal(
@@ -181,58 +129,11 @@ class Analytics {
         analyticsSystems: [Analytics.AnalyticsSystem],
         otelParamOverrides: [ParameterKey: String] = [:]
     ) {
-        if AppEnvironment.current.isXcodePreview {
-            return
-        }
-
-        var params = params
-
-        params.merge(contextParams.analyticsParams.dictionaryParams, uniquingKeysWith: { old, _ in old })
-
-        var reachedSystems: [Analytics.AnalyticsSystem] = []
-
-        for system in analyticsSystems {
-            switch system {
-            case .firebase:
-                logFirebaseInternal(event, params: params)
-            case .crashlytics:
-                let message = "\(event).\(params)"
-                Crashlytics.crashlytics().log(message)
-            case .amplitude:
-                AmplitudeWrapper.shared.track(eventType: event, eventProperties: params)
-            case .appsFlyer:
-                AppsFlyerWrapper.shared.log(event: event, params: params)
-            case .openTelemetry:
-                let isTracked = openTelemetryWrapper.track(
-                    eventType: event,
-                    eventProperties: params,
-                    propertyOverrides: otelParamOverrides
-                )
-
-                guard isTracked else {
-                    continue
-                }
-            }
-
-            reachedSystems.append(system)
-        }
-
-        let printableParams: [String: String] = params.reduce(into: [:]) { $0[$1.key] = String(describing: $1.value) }
-        if let data = try? JSONSerialization.data(withJSONObject: printableParams, options: .sortedKeys),
-           let paramsString = String(data: data, encoding: .utf8)?.replacingOccurrences(of: ",\"", with: ", \"") {
-            let systemsString = reachedSystems.map { $0.logBadge }.joined(separator: ",")
-            let logMessage = "Analytics event: \(event). Systems: \(systemsString). Params: \(paramsString)"
-            AnalyticsLogger.info(logMessage)
-        }
+        // Analytics disabled for personal wallet build.
     }
 
     private static func logFirebaseInternal(_ event: String, params: [String: Any]) {
-        // Preform logging in an asynchronous fashion due to the need for additional event mapping and processing
-        firebaseLoggingQueue.async {
-            let convertedEvent = FirebaseAnalyticsEventConverter.convert(event: event)
-            let convertedParams = FirebaseAnalyticsEventConverter.convert(params: params)
-            FirebaseAnalytics.Analytics.logEvent(convertedEvent, parameters: convertedParams)
-        }
+        // Firebase Analytics disabled for personal wallet build.
     }
 }
 

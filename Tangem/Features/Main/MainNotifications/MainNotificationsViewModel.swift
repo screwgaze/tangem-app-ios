@@ -111,12 +111,8 @@ private extension MainNotificationsViewModel {
 
         Publishers
             .CombineLatest3($systemBannerItems, $tangemPayPromoItems, $visibility)
-            .map { systemItems, promoItems, visibility -> [MainNotificationSection] in
+            .map { systemItems, _, _ -> [MainNotificationSection] in
                 var sections: [MainNotificationSection] = []
-
-                if visibility.isMarketingVisible {
-                    sections.append(.marketing(marketing))
-                }
 
                 let banners = systemItems
                 if !banners.isEmpty {
